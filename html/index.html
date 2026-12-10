@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:8000; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <title> عين حورس | HORUS EYE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Arapey:ital@1&family=Cairo:wght@400;500;600;700;800&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+        <div class="topbar-start">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة الجانبية" aria-expanded="false" aria-controls="appSidebar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+
+            <button type="button" class="brand" id="brandHomeBtn" aria-label="عين حورس - الصفحة الرئيسية">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M6 22C12 14 22 12 34 15C38 16 42 18 44 20" stroke="#c9a653" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M8 25C14 19 24 18 35 23C27 29 16 29 8 25Z" stroke="#c9a653" stroke-width="2.4" fill="rgba(201,166,83,0.12)" />
+                    <circle cx="22" cy="23.5" r="4" fill="#c9a653" />
+                    <path d="M22 28V35L17 39" stroke="#c9a653" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M26 27C29 31 33 34 38 33" stroke="#c9a653" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-ar">عين حورس</span>
+                    <span class="brand-en">HORUS EYE</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Global Search -->
+        <div class="topbar-search" role="search">
+            <div class="search-input-wrap">
+                <label for="globalSearchInput" class="sr-only" data-i18n="searchPlaceholder">ابحث في أبحاثك</label>
+                <input type="search" id="globalSearchInput" class="search-input" placeholder="ابحث في أبحاثك" autocomplete="off" />
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+            </div>
+            <div class="search-dropdown" id="globalSearchResults" role="region" aria-live="polite"></div>
+        </div>
+
+        <!-- Header Right Actions -->
+        <div class="topbar-actions">
+            <!-- Language Selector -->
+            <div class="lang-menu-wrap">
+                <button type="button" class="header-pill-btn" id="langMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="اختر اللغة">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                    <span id="currentLangLabel">العربية</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </button>
+                <div class="dropdown-panel" id="langDropdown">
+                    <button type="button" class="dropdown-item active" data-lang="ar" aria-checked="true">
+                        <span>العربية</span><span class="code-tag">AR</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-lang="en" aria-checked="false">
+                        <span>English</span><span class="code-tag">EN</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-lang="es" aria-checked="false">
+                        <span>Español</span><span class="code-tag">ES</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-lang="fr" aria-checked="false">
+                        <span>Français</span><span class="code-tag">FR</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-lang="tr" aria-checked="false">
+                        <span>Türkçe</span><span class="code-tag">TR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="notif-wrap">
+                <button type="button" class="header-icon-btn" id="notifBtn" aria-label="الإشعارات" aria-haspopup="true" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                    <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+                </button>
+                <div class="dropdown-panel dropdown-panel-wide" id="notifDropdown" role="region" aria-label="قائمة الإشعارات"></div>
+            </div>
+
+            <!-- Account / Sign In -->
+            <div class="account-wrap" id="accountContainer"></div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="appSidebar" aria-label="التنقل الرئيسي لمساحة العمل">
+            <div>
+                <div class="workspace-box">
+                    <div class="workspace-header-row">
+                        <div class="workspace-label" data-i18n="personalWorkspace">مساحة العمل الشخصية</div>
+                        <button type="button" class="edge-sidebar-toggle" id="sidebarCollapseBtn" aria-label="طي أو فتح القائمة الجانبية" aria-expanded="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="16" rx="4" ry="4"></rect>
+                                <line x1="15" y1="4" x2="15" y2="20"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="workspace-title-row">
+                        <p class="workspace-title" data-i18n="myResearch">أبحاثي</p>
+                    </div>
+                </div>
+                <nav aria-label="الأقسام الرئيسية">
+                    <ul class="nav-list" id="sidebarNav"></ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="caution-card">
+                    <p class="caution-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                        <span data-i18n="cautionTitle">قراءة، وليست حكماً</span>
+                    </p>
+                    <p class="caution-text" data-i18n="cautionText">راجع العلامات غير المؤكدة قبل أن تستشهد بها.</p>
+                </div>
+
+                <button type="button" class="nav-btn" id="helpNavBtn" data-route="help">
+                    <span class="nav-btn-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        <span data-i18n="navHelp">المساعدة ودليل الميدان</span>
+                    </span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main View Container (aria-live removed to avoid full-page re-announcement) -->
+        <main class="main-area" id="mainContent" tabindex="-1"></main>
+    </div>
+
+    <!-- App Footer -->
+    <footer class="app-footer" role="contentinfo">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-heading" data-i18n="footerWorkspaceTitle">مساحة العمل</h2>
+                    <ul class="footer-links">
+                        <li><button type="button" class="footer-link-btn" data-footer-route="overview" data-i18n="navOverview">نظرة عامة</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="translation" data-i18n="navTranslation">الترجمة</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="library" data-i18n="navLibrary">مكتبتي</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading" data-i18n="footerResearchTitle">الأبحاث والمشاريع</h2>
+                    <ul class="footer-links">
+                        <li><button type="button" class="footer-link-btn" data-footer-route="explorer" data-i18n="navExplorer">مستكشف العلامات</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="projects" data-i18n="navProjects">المشاريع</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="help" data-i18n="navHelp">المساعدة ودليل الميدان</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="footer-heading" data-i18n="footerResourcesTitle">المراجع والدعم</h2>
+                    <ul class="footer-links">
+                        <li><button type="button" class="footer-link-btn" data-footer-route="explorer" data-i18n="footerGardinerLink">فهرس غاردينر</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="library" data-i18n="footerSavedGlyphsLink">الرموز المعتمدة</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="help" data-i18n="footerPrivacyLink">خصوصية التحليل</button></li>
+                        <li><button type="button" class="footer-link-btn" data-footer-route="help" data-i18n="footerFieldTipsLink">معايير التصوير</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-brand-col">
+                    <div class="footer-brand-box">
+                        <div class="footer-logo-square" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+                                <path d="M6 22C12 14 22 12 34 15C38 16 42 18 44 20" stroke="#c9a653" stroke-width="2.8" stroke-linecap="round" />
+                                <path d="M8 25C14 19 24 18 35 23C27 29 16 29 8 25Z" stroke="#c9a653" stroke-width="2.5" fill="rgba(201,166,83,0.14)" />
+                                <circle cx="22" cy="23.5" r="4" fill="#c9a653" />
+                                <path d="M22 28V35L17 39" stroke="#c9a653" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M26 27C29 31 33 34 38 33" stroke="#c9a653" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="footer-brand-info">
+                            <span class="footer-brand-ar">عين حورس</span>
+                            <span class="footer-brand-title">HORUS EYE</span>
+                            <span class="footer-brand-sub" data-i18n="footerTagline">قراءة النقوش بالذكاء الاصطناعي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy" data-i18n="footerRights">© 2026 عين حورس (HORUS EYE) — جميع الحقوق محفوظة.</p>
+                <p class="footer-note" data-i18n="disclaimer">أداة تعليمية مساعدة؛ لا تغني عن قراءة المتخصصين.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة إلى الأعلى">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+        </svg>
+    </button>
+
+    <!-- Theme Customizer FAB & Modal -->
+    <button type="button" class="theme-fab" id="themeFabBtn" aria-label="تخصيص المظهر" aria-controls="themeDrawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+    </button>
+
+    <div class="theme-backdrop" id="themeBackdrop" aria-hidden="true"></div>
+
+    <aside class="theme-drawer" id="themeDrawer" aria-label="تخصيص المظهر" aria-hidden="true">
+        <div class="theme-drawer-header">
+            <span class="theme-section-title" data-i18n="themeHeading">المظهر</span>
+            <button type="button" class="theme-close-btn" id="closeThemeDrawer" aria-label="إغلاق">×</button>
+        </div>
+
+        <div class="theme-mode-grid">
+            <label class="theme-mode-card active" data-theme-mode="light">
+                <input type="radio" name="horusThemeMode" value="light" checked class="sr-only" />
+                <span class="theme-radio-dot"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <span data-i18n="themeLight">نهاري</span>
+            </label>
+
+            <label class="theme-mode-card" data-theme-mode="dark">
+                <input type="radio" name="horusThemeMode" value="dark" class="sr-only" />
+                <span class="theme-radio-dot"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <span data-i18n="themeDark">ليلي</span>
+            </label>
+        </div>
+
+        <div>
+            <span class="theme-section-title" data-i18n="primaryColorHeading">اللون الأساسي</span>
+            <div class="theme-swatches" id="themeSwatches">
+                <button type="button" class="swatch-btn active" data-accent="#153e32" style="--swatch:#153e32" aria-label="أخضر زمردي"></button>
+                <button type="button" class="swatch-btn" data-accent="#b88928" style="--swatch:#b88928" aria-label="ذهبي ملكي"></button>
+                <button type="button" class="swatch-btn" data-accent="#1e4976" style="--swatch:#1e4976" aria-label="أزرق لازوردي"></button>
+                <button type="button" class="swatch-btn" data-accent="#8c3d26" style="--swatch:#8c3d26" aria-label="طيني أثري"></button>
+                <button type="button" class="swatch-btn" data-accent="#5b3e7a" style="--swatch:#5b3e7a" aria-label="بنفسجي ملكي"></button>
+                <button type="button" class="swatch-btn" data-accent="linear-gradient(135deg, #101F35, #254D68, #4F8C89)" style="--swatch: linear-gradient(135deg, #101F35, #254D68, #4F8C89)" aria-label="حورس الغامض"></button>
+                <button type="button" class="swatch-btn" data-accent="#2b5f66" style="--swatch:#2b5f66" aria-label="فيروزي"></button>
+            </div>
+        </div>
+
+        <div>
+            <label class="theme-section-title" for="uiFontSelect" data-i18n="fontHeading">الخط</label>
+            <div class="theme-select-wrap">
+                <select id="uiFontSelect" class="theme-select">
+                    <option value="'Cairo', sans-serif">Cairo (القاهرة - افتراضي)</option>
+                    <option value="'Amiri', serif">Amiri (أميري - كلاسيكي)</option>
+                    <option value="system-ui, -apple-system, sans-serif">System UI (خط النظام)</option>
+                </select>
+                <span class="theme-select-arrow" aria-hidden="true">▾</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Details Modal -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 class="modal-title" id="detailModalTitle"></h2>
+                <button type="button" class="close-btn" id="closeDetailModal" aria-label="إغلاق">×</button>
+            </div>
+            <div id="detailModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Live Toast Notifications -->
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
